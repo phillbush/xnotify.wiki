@@ -119,19 +119,19 @@ understands the following X resources.
   If more than one font is specified, the first font with a given glyph
   is used to display that glyph on the screen.
 
-  * `xnotify.background`
+* `xnotify.background`
 
   The color of the notification background.
 
-  * `xnotify.foreground`
+* `xnotify.foreground`
 
   The color of the notification text.
 
-  * `xnotify.border`
+* `xnotify.border`
 
   The color of the border around a notification.
 
-  * `xnotify.geometry`
+* `xnotify.geometry`
 
   The geometry in the form 
   `[<WIDTH>x<HEIGHT>][{+-}<XOFFSET>{+-}<YOFFSET>]`.
@@ -139,11 +139,20 @@ understands the following X resources.
   `-g`
   for more information.
 
-  * `xnotify.gravity`
+* `xnotify.gravity`
   Where in the screen to display notifications.
   See the description of the option
   `-G`
   for more information.
+
+* `xnotify.borderWidth`
+
+  The size in pixels of the border around a notification.
+
+* `xnotify.gap`
+
+  The gap between notifications.
+
 
 ## EXAMPLES
 
