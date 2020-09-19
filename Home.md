@@ -1,8 +1,8 @@
-# XNOTIFY 1
+# XNOTIFY(1)
 
 ## NAME
 
-`xnotify` - popup a notification on the screen
+**xnotify** - popup a notification on the screen
 
 ## SYNOPSIS
 
