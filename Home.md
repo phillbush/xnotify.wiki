@@ -157,7 +157,7 @@ understands the following X resources.
 
   The size of the image attached to the notification.
 
-* `xnotify.gap`
+* `xnotify.shrink`
 
   If set to true, the image width will shrink to its content.
 
