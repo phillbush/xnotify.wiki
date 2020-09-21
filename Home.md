@@ -153,6 +153,14 @@ understands the following X resources.
 
   The gap between notifications.
 
+* `xnotify.imageWidth`
+
+  The size of the image attached to the notification.
+
+* `xnotify.gap`
+
+  If set to true, the image width will shrink to its content.
+
 
 ## EXAMPLES
 
