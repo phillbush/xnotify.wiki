@@ -181,9 +181,12 @@ To create a named pipe for XNotify,
 the following lines can be placed on
 `~/.xinitrc`:
 
-	rm -f /tmp/xnotify.fifo
-	mkfifo /tmp/xnotify.fifo
-	xnotify </tmp/xnotify.fifo 3<>/tmp/xnotify.fifo &
+```
+XNOTIFY_FIFO="$HOME/.cache/xnotify.fifo"
+rm -f $XNOTIFY_FIFO
+mkfifo $XNOTIFY_FIFO
+xnotify <$XNOTIFY_FIFO 3<>$XNOTIFY_FIFO &
+```
 
 Then a notification can be created by echoing into the named pipe:
 
