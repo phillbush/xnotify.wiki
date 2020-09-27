@@ -53,7 +53,7 @@ DESCRIPTION
        Each line read from stdin specify a notification and has the following
        format:
 
-              ITEM := [NAME:VALUE TABS] TITLE [TABS BODY] NEWLINE
+              ITEM := [NAME:VALUE TAB]... TITLE [TABS BODY] NEWLINE
 
        That means that each line is composed by an optional set of name-value
        pairs separated by colon (:) followed by tabs, then the title text of
