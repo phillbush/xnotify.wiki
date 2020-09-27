@@ -1,205 +1,183 @@
-# XNOTIFY(1)
+``` 
+XNOTIFY(1)                  General Commands Manual                 XNOTIFY(1)
 
-## NAME
+NAME
+       xnotify - popup a notification on the screen
 
-**xnotify** - popup a notification on the screen
+SYNOPSIS
+       xnotify [-o] [-G gravity] [-g geometry] [-m monitor] [-s seconds]
 
-## SYNOPSIS
+DESCRIPTION
+       xnotify is a notification launcher for X, it receives a notification
+       specification from standard input and shows a notification on the
+       screen.  The notification disappears automatically after a given number
+       of seconds or after a mouse click is operated on it.
 
-	xnotify [-o] [-G gravity] [-g geometry] [-m monitor] [-s seconds]
+       The options are as follows:
 
-## DESCRIPTION
+       -G gravity
+              Specify the gravity, that is, where in the screen to display
+              xnotify.  gravity can be "NE" for NorthEastGravity (display on
+              the top right corner of the screen); "SE" for SouthEastGravity
+              (display on the bottom right corner of the screen); "C" for
+              CenterGravity (display on the center of the screen); etc.
 
-`xnotify`
-is a notification launcher for X,
-it receives a notification specification from standard input
-and shows a notification on the screen.
-The notification disappears automatically after a given number of seconds
-or after a mouse click is operated on it.
+       -g geometry
+              Specifies the geometry in the form
+              [<WIDTH>x<HEIGHT>][{-+}<XOFFSET>{-+}<YOFFSET>].  Replace <WIDTH>
+              by the desired width, <HEIGHT> by the desired minimum height,
+              and so on.  The height is the minimum height of a notification;
+              a notification that contains a body or an image can get bigger
+              than this minimum height.  A value of 0 sets a field to the
+              default value.  So, for example, -g 0x80+0+0 set the minimum
+              height to 80 pixels while maintaining other values to the
+              default.  <XOFFSET> and <YOFFSET> can be preceded by either a
+              minus or a plus (meaning negative or positive values).  Fields
+              in square brackets are optional.  So, for example, -g 0x80 is
+              the same as -g 0x80+0+0; and -g -10+10 is the same as -g
+              0x0-10+10.
 
-The options are as follows:
+       -m monitor
+              Makes xnotify be displayed on the specified monitor.  Monitor
+              numbers start from 0.  Without this option, xnotify is displayed
+              on the first monitor (that is, the monitor 0).
 
-* `-G gravity`
+       -o     Run xnotify one time.  With this option, xnotify will terminate
+              after the first notifications timeout is reached.
 
-  Specify the gravity,
-  that is, where in the screen to display xnotify.
-  `gravity`
-  can be `NE` for NorthEastGravity (display on the top right corner of the screen);
-  `SE` for SouthEastGravity (display on the bottom right corner of the screen);
-  `C` for CenterGravity (display on the center of the screen);
-  etc.
+       -s seconds
+              Specify the time, in seconds, for a notification to be displayed
+              before it is removed from screen.  Without this option, the
+              default of 10 seconds is used.
 
-* `-g geometry`
+       Each line read from stdin specify a notification and has the following
+       format:
 
-  Specifies the geometry in the form
-  `[<WIDTH>x<HEIGHT>][{-+}<XOFFSET>{-+}<YOFFSET>]`.
-  Replace
-  `<WIDTH>`
-  by the desired width,
-  `<HEIGHT>`
-  by the desired minimum height, and so on.
-  The height is the minimum height of a notification;
-  a notification that contains a body or an image can get bigger than this minimum height.
-  A value of 0 sets a field to the default value.
-  So, for example,
-  `-g 0x80+0+0`
-  set the minimum height to 80 pixels while maintaining other values to the default.
-  `<XOFFSET>`
-  and
-  `<YOFFSET>`
-  can be preceded by either a minus or a plus
-  (meaning negative or positive values).
-  Fields in square brackets are optional.
-  So, for example,
-  `"-g 0x80"`
-  is the same as
-  `-g 0x80+0+0`;
-  and
-  `-g -10+10`
-  is the same as
-  `-g 0x0-10+10`.
+              ITEM := [NAME:VALUE TABS] TITLE [TABS BODY] NEWLINE
 
-* `-m monitor`
+       That means that each line is composed by an optional set of name-value
+       pairs separated by colon (:) followed by tabs, then the title text of
+       the notification, then a optional body text of the notification
+       preceded by tabs, then a newline.  Brackets group optional elements.
+       Empty lines are ignored.
 
-  Makes xnotify be displayed on the specified monitor.
-  Monitor numbers start from 0.
-  Without this option,
-  xnotify is displayed on the first monitor (that is, the monitor 0).
+       The following names are currently accepted for the NAME:VALUE pairs:
 
-  * `-o`
+       IMG:   Specify the path of a image to be displayed on the notification.
 
-  Run xnotify one time.
-  With this option,
-  xnotify will terminate after the first notifications timeout is reached.
+       BG:    Specify the color of the notification background.
 
-  * `-s seconds`
+       FG:    Specify the color of the notification text (i.e., its
+              foreground).
 
-  Specify the time, in seconds,
-  for a notification to be displayed before it is removed from screen.
-  Without this option, the default of 10 seconds is used.
+       BRD:   Specify the color of the notification border.
 
-Each line read from stdin specify a notification and has the following format:
+       Clicking on a notification removes it from the screen.
 
-	ITEM := [NAME:VALUE TABS] TITLE [TABS BODY] NEWLINE
+ENVIRONMENT
+       The following environment variables affect the execution of xnotify
 
-That means that each line is composed by
-an optional set of name-value pairs separated by colon (:) followed by tabs,
-then the title text of the notification,
-then a optional body text of the notification preceded by tabs,
-then a newline.
-Brackets group optional elements.
-Empty lines are ignored.
+       DISPLAY
+              The display to start xnotify on.
 
-The following names are currently accepted for the NAME:VALUE pairs:
+RESOURCES
+       xnotify understands the following X resources.
 
-* `IMG:`
+       xnotify.title.font
+              The fonts to draw the notification title text.  More than one
+              font can be specified, separated by comma (,).  If more than one
+              font is specified, the first font with a given glyph is used to
+              display that glyph on the screen.
 
-  Specify the path of a image to be displayed on the notification.
+       xnotify.body.font
+              The fonts to draw the notification body text.
 
-Clicking on a notification removes it from the screen.
+       xnotify.background
+              The color of the notification background.
 
-## ENVIRONMENT
+       xnotify.foreground
+              The color of the notification text.
 
-The following environment variables affect the execution of
-`xnotify`
+       xnotify.border
+              The color of the border around a notification.
 
-* `DISPLAY`
+       xnotify.geometry
+              The geometry in the form
+              [<WIDTH>x<HEIGHT>][{+-}<XOFFSET>{+-}<YOFFSET>].  See the
+              description of the option -g for more information.
 
-  The display to start
-  `xnotify`
-  on.
+       xnotify.gravity
+              Where in the screen to display notifications.  See the
+              description of the option -G for more information.
 
-## RESOURCES
+       xnotify.borderWidth
+              The size in pixels of the border around a notification.
 
-`xnotify`
-understands the following X resources.
+       xnotify.gap
+              The gap between notifications.
 
-* `xnotify.font`
+       xnotify.imageWidth
+              The size of the image attached to the notification.
 
-  The fonts to drawn the text.
-  More than one font can be specified, separated by comma (,).
-  If more than one font is specified, the first font with a given glyph
-  is used to display that glyph on the screen.
+       xnotify.leading
+              The space between the title text and the body text.
 
-* `xnotify.background`
+       xnotify.padding
+              The space around the content inside the notification popup
+              window.
 
-  The color of the notification background.
+       xnotify.shrink
+              If set to "true", the image width will shrink to its content
+              size.
 
-* `xnotify.foreground`
+       xnotify.alignment
+              If set to "left", "center", or "right", text is aligned to the
+              left, center, or right of the popup window, respectively.  By
+              default, notification text is aligned to the left of the
+              notification popup window.
 
-  The color of the notification text.
+EXAMPLES
+       The following is an example of how to run XNotify.
 
-* `xnotify.border`
+              $ xnotify -m 10 -G NE -g -10+10 -s 15
 
-  The color of the border around a notification.
+       This line means: read notifications from stdin, display the
+       notifications on the north east (-G NE) of the monitor 0 (-m 0), that
+       is, on the upper right corner of the first monitor.  The notifications
+       should be placed -10 pixels to the left and +10 pixels down (thus
+       creating a 10 pixel gap with the upper right corner).  Each
+       notification stay alive for 15 seconds.
 
-* `xnotify.geometry`
+       To create a named pipe for XNotify, the following lines can be placed
+       on ~/.xinitrc.  This will create a named pipe unique to the current X
+       display in the home directory at ~/.cache.  Then, it will open xnotify
+       in the background, reading from this named pipe.
 
-  The geometry in the form 
-  `[<WIDTH>x<HEIGHT>][{+-}<XOFFSET>{+-}<YOFFSET>]`.
-  See the description of the option
-  `-g`
-  for more information.
+              XNOTIFY_FIFO="$HOME/.cache/xnotify$DISPLAY.fifo"
+              export XNOTIFY_FIFO
+              rm -f $XNOTIFY_FIFO
+              mkfifo $XNOTIFY_FIFO
+              xnotify <$XNOTIFY_FIFO 3<>$XNOTIFY_FIFO &
 
-* `xnotify.gravity`
-  Where in the screen to display notifications.
-  See the description of the option
-  `-G`
-  for more information.
+       Then a notification can be created by echoing into the named pipe:
 
-* `xnotify.borderWidth`
+              $ echo Hello World > $XNOTIFY_FIFO
 
-  The size in pixels of the border around a notification.
+       To create a notification with a image, input to XNotify a line
+       beginning with IMG:/path/to/file.png followed by a tab.  For example:
 
-* `xnotify.gap`
+              $ printf 'IMG:/path/to/file.png\tThis is a notification\n' > $XNOTIFY_FIFO
 
-  The gap between notifications.
+       xnotify does not read notifications from dbus.  For xnotify to read
+       dbus notifications, its stdin must be fed with the output of
+       tiramisu(1) parsed by jq(1).  The following line makes tiramisu(1) send
+       dbus notifications to xnotify.  This line can be added to ~/.xinitrc
+       after the line calling xnotify.
 
-* `xnotify.imageWidth`
+              tiramisu -j | jq --raw-output --unbuffered '.summary + "\t" + .body' > $XNOTIFY_FIFO &
 
-  The size of the image attached to the notification.
+SEE ALSO
+       tiramisu(1), herbe(1)
 
-* `xnotify.shrink`
-
-  If set to true, the image width will shrink to its content.
-
-
-## EXAMPLES
-
-The following is an example of how to run XNotify.
-
-	$ xnotify -m 10 -G NE -g -10+10 -s 15
-
-This line means: read notifications from stdin,
-display the notifications on the north east (`-G NE`) of the monitor 0 (`-m 0`),
-that is, on the upper right corner of the first monitor.
-The notifications should be placed -10 pixels to the left and +10 pixels down
-(thus creating a 10 pixel gap with the upper right corner).
-Each notification stay alive for 15 seconds.
-
-To create a named pipe for XNotify,
-the following lines can be placed on
-`~/.xinitrc`:
-
+                                                                    XNOTIFY(1)
 ```
-XNOTIFY_FIFO="$HOME/.cache/xnotify.fifo"
-export XNOTIFY_FIFO
-rm -f $XNOTIFY_FIFO
-mkfifo $XNOTIFY_FIFO
-xnotify <$XNOTIFY_FIFO 3<>$XNOTIFY_FIFO &
-```
-
-Then a notification can be created by echoing into the named pipe:
-
-	$ echo Hello World > $XNOTIFY_FIFO
-
-To create a notification with a image,
-input to XNotify a line beginning with `IMG:/path/to/file.png` followed by a tab.
-For example:
-
-	$ printf 'IMG:/path/to/file.png\tThis is a notification\n' > $XNOTIFY_FIFO
-
-## SEE ALSO
-
-`tiramisu(1)`,
-`herbe(1)`
