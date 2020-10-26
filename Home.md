@@ -126,11 +126,11 @@ The following environment variables affect the execution of **xnotify**
 
 * **xnotify.shrink** 
 
-  If set to **\(dqtrue\(dq** , the image width will shrink to its content size. 
+  If set to **"true"** , the image width will shrink to its content size. 
 
 * **xnotify.alignment** 
 
-  If set to **\(dqleft\(dq** , **\(dqcenter\(dq** , or **\(dqright\(dq** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
+  If set to **"left"** , **"center"** , or **"right"** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
 
 ## EXAMPLES
 
