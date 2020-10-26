@@ -21,7 +21,7 @@ The options are as follows:
 
 * **-g**  _geometry_ 
 
-  Specifies the geometry in the form **[<WIDTH>x<HEIGHT>][{-+}<XOFFSET>{-+}<YOFFSET>].** Replace **<WIDTH>** by the desired width, **<HEIGHT>** by the desired minimum height, and so on. The height is the minimum height of a notification; a notification that contains a body or an image can get bigger than this minimum height. A value of 0 sets a field to the default value. So, for example, **-g 0x80+0+0** set the minimum height to 80 pixels while maintaining other values to the default. **<XOFFSET>** and **<YOFFSET>** can be preceded by either a minus or a plus (meaning negative or positive values). Fields in square brackets are optional. So, for example, **"-g 0x80"** is the same as **-g 0x80+0+0** ; and **"-g -10+10"** is the same as **-g 0x0-10+10** . 
+  Specifies the geometry in the form **[\<WIDTH>x\<HEIGHT>][{-+}\<XOFFSET>{-+}\<YOFFSET>].** Replace **\<WIDTH>** by the desired width, **\<HEIGHT>** by the desired minimum height, and so on. The height is the minimum height of a notification; a notification that contains a body or an image can get bigger than this minimum height. A value of 0 sets a field to the default value. So, for example, **-g 0x80+0+0** set the minimum height to 80 pixels while maintaining other values to the default. **\<XOFFSET>** and **\<YOFFSET>** can be preceded by either a minus or a plus (meaning negative or positive values). Fields in square brackets are optional. So, for example, **"-g 0x80"** is the same as **-g 0x80+0+0** ; and **"-g -10+10"** is the same as **-g 0x0-10+10** . 
 
 * **-m**  _monitor_ 
 
@@ -98,7 +98,7 @@ The following environment variables affect the execution of **xnotify**
 
 * **xnotify.geometry** 
 
-  The geometry in the form  **[<WIDTH>x<HEIGHT>][{+-}<XOFFSET>{+-}<YOFFSET>]**. See the description of the option **-g** for more information. 
+  The geometry in the form  **[\<WIDTH>x\<HEIGHT>][{+-}\<XOFFSET>{+-}\<YOFFSET>]**. See the description of the option **-g** for more information. 
 
 * **xnotify.gravity** 
 
