@@ -15,14 +15,19 @@ xnotify - popup a notification on the screen
 
 The options are as follows: 
 * **-G**  gravity 
+
   Specify the gravity, that is, where in the screen to display xnotify. _gravity_ can be "NE" for NorthEastGravity (display on the top right corner of the screen); "SE" for SouthEastGravity (display on the bottom right corner of the screen); "C" for CenterGravity (display on the center of the screen); etc. 
 * **-g**  geometry 
+
   Specifies the geometry in the form **[\<WIDTH>x\<HEIGHT>][{-+}\<XOFFSET>{-+}\<YOFFSET>].** Replace **\<WIDTH>** by the desired width, **\<HEIGHT>** by the desired minimum height, and so on. The height is the minimum height of a notification; a notification that contains a body or an image can get bigger than this minimum height. A value of 0 sets a field to the default value. So, for example, **-g 0x80+0+0** set the minimum height to 80 pixels while maintaining other values to the default. **\<XOFFSET>** and **\<YOFFSET>** can be preceded by either a minus or a plus (meaning negative or positive values). Fields in square brackets are optional. So, for example, **-g 0x80** is the same as **-g 0x80+0+0** ; and **-g -10+10** is the same as **-g 0x0-10+10** . 
 * **-m**  monitor 
+
   Makes xnotify be displayed on the specified monitor. Monitor numbers start from 0. Without this option, xnotify is displayed on the first monitor (that is, the monitor 0). 
 * **-o** 
+
   With this option, only one notification should exist at a time. So, when a new notification appears, the other ones are removed. 
 * **-s**  seconds 
+
   Specify the time, in seconds, for a notification to be displayed before it is removed from screen. Without this option, the default of 10 seconds is used. 
 
 Each line read from stdin specify a notification and has the following format: 
@@ -37,12 +42,16 @@ That means that each line is composed by an optional set of name-value pairs sep
 
 The following names are currently accepted for the NAME:VALUE pairs: 
 * **IMG:** 
+
   Specify the path of a image to be displayed on the notification. 
 * **BG:** 
+
   Specify the color of the notification background. 
 * **FG:** 
+
   Specify the color of the notification text (i.e., its foreground). 
 * **BRD:** 
+
   Specify the color of the notification border. 
 
 Clicking on a notification removes it from the screen. 
@@ -51,38 +60,53 @@ Clicking on a notification removes it from the screen.
 
 The following environment variables affect the execution of **xnotify** 
 * **DISPLAY** 
+
   The display to start **xnotify** on. 
 
 ## RESOURCES
 
 **xnotify** understands the following X resources. 
 * **xnotify.title.font** 
+
   The fonts to draw the notification title text. More than one font can be specified, separated by comma (,). If more than one font is specified, the first font with a given glyph is used to display that glyph on the screen. 
 * **xnotify.body.font** 
+
   The fonts to draw the notification body text. 
 * **xnotify.background** 
+
   The color of the notification background. 
 * **xnotify.foreground** 
+
   The color of the notification text. 
 * **xnotify.border** 
+
   The color of the border around a notification. 
 * **xnotify.geometry** 
+
   The geometry in the form  **[\<WIDTH>x\<HEIGHT>][{+-}\<XOFFSET>{+-}\<YOFFSET>]**. See the description of the option **-g** for more information. 
 * **xnotify.gravity** 
+
   Where in the screen to display notifications. See the description of the option **-G** for more information. 
 * **xnotify.borderWidth** 
+
   The size in pixels of the border around a notification. 
 * **xnotify.gap** 
+
   The gap between notifications. 
 * **xnotify.imageWidth** 
+
   The size of the image attached to the notification. 
 * **xnotify.leading** 
+
   The space between the title text and the body text. 
 * **xnotify.padding** 
+
   The space around the content inside the notification popup window. 
 * **xnotify.shrink** 
+
   If set to **"true"** , the image width will shrink to its content size. 
 * **xnotify.alignment** 
+
   If set to **"left"** , **"center"** , or **"right"** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
 
 ## EXAMPLES
