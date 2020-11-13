@@ -118,6 +118,22 @@ The following environment variables affect the execution of **xnotify**
 
   If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
 
+## SIGNALS
+
+**xnotify** respond to signals sent to it. 
+* **SIGUSR1** 
+
+  Close all notifications. 
+* **SIGUSR2** 
+
+  Print the CMD of the first notification and then close all notifications. 
+* **SIGSTOP** 
+
+  Stop **xnotify**. When this signal is sent, all new notifications are accumuled until **xnotify** receive a **SIGCONT** signal. This signal is useful to be sent when a window is fullscreen, so xnotify will not annoy with notifications on top of the fullscreen window. A **SIGUSR1** signal must be sent before a **SIGSTOP** in order to close all notifications before stop. 
+* **SIGCONT** 
+
+  Display all accumulated notifications and continue **xnotify** after being stop with **SIGSTOP**. 
+
 ## EXAMPLES
 
 The following is an example of how to run XNotify. 
