@@ -154,7 +154,7 @@ XNOTIFY_FIFO="$HOME/.cache/xnotify$DISPLAY.fifo"
 export XNOTIFY_FIFO
 rm -f $XNOTIFY_FIFO
 mkfifo $XNOTIFY_FIFO
-xnotify <$XNOTIFY_FIFO 3<>$XNOTIFY_FIFO &
+xnotify 0<>$XNOTIFY_FIFO &
 ```
 
 
