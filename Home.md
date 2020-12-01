@@ -62,6 +62,9 @@ The following names are currently accepted for the NAME:VALUE pairs:
 * **BRD:** 
 
   Specify the color of the notification border. 
+* **SEC:** 
+
+  Specify the time, in seconds, that the notification should stay visible. If set to zero, the notification will stay visible until being clicked. 
 
 Clicking on a notification removes it from the screen. 
 
