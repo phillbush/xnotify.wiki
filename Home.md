@@ -22,7 +22,7 @@ The options are as follows:
   Specifies a number between 1 and 5 to be the mouse action button. When clicking over a notification with the action button, the notification will close, and xnotify will output to its stdout the value of the notification's **CMD:** option. 
 * **-g**  _geometry_ 
 
-  Specifies the geometry in the form **[\<WIDTH>x\<HEIGHT>][{-+}\<XOFFSET>{-+}\<YOFFSET>].** Replace **\<WIDTH>** by the desired width, **\<HEIGHT>** by the desired minimum height, and so on. The height is the minimum height of a notification; a notification that contains a body or an image can get bigger than this minimum height. A value of 0 sets a field to the default value. So, for example, **-g 0x80+0+0** set the minimum height to 80 pixels while maintaining other values to the default. **\<XOFFSET>** and **\<YOFFSET>** can be preceded by either a minus or a plus (meaning negative or positive values). Fields in square brackets are optional. So, for example, **-g 0x80** is the same as **-g 0x80+0+0** ; and **-g -10+10** is the same as **-g 0x0-10+10** . 
+  Specifies the geometry in the form **[\<WIDTH>x\<HEIGHT>][{-+}\<XOFFSET>{-+}\<YOFFSET>].** Replace **\<WIDTH>** by the desired width, **\<HEIGHT>** by the desired minimum height, and so on. The height is the minimum height of a notification; a notification that contains a more than one line or an image can get bigger than this minimum height. A value of 0 sets a field to the default value. So, for example, **-g 0x80+0+0** set the minimum height to 80 pixels while maintaining other values to the default. **\<XOFFSET>** and **\<YOFFSET>** can be preceded by either a minus or a plus (meaning negative or positive values). Fields in square brackets are optional. So, for example, **-g 0x80** is the same as **-g 0x80+0+0** ; and **-g -10+10** is the same as **-g 0x0-10+10** . 
 * **-m**  _monitor_ 
 
   Makes xnotify be displayed on the specified monitor. Monitor numbers start from 0. Without this option, xnotify is displayed on the first monitor (that is, the monitor 0). 
@@ -37,11 +37,13 @@ Each line read from stdin specify a notification and has the following format:
 
 
 ```
-ITEM := [NAME:VALUE TABS] TITLE [TABS BODY] NEWLINE
+ITEM := [NAME:VALUE TABS] TEXT NEWLINE
 ```
 
 
-That means that each line is composed by an optional set of name-value pairs separated by colon (:) followed by tabs, then the title text of the notification, then a optional body text of the notification preceded by tabs, then a newline. Brackets group optional elements. Empty lines are ignored. 
+That means that each line is composed by an optional set of name-value pairs separated by colon (:) followed by tabs, then the text of the notification, then a newline. Brackets group optional elements. Empty lines are ignored. 
+
+The TEXT of a notification specification can contain tabs. Each tab is converted to a line break on the notification. 
 
 The following names are currently accepted for the NAME:VALUE pairs: 
 * **IMG:** 
@@ -80,10 +82,10 @@ The following environment variables affect the execution of **xnotify**
 **xnotify** understands the following X resources. 
 * **xnotify.title.font** 
 
-  The fonts to draw the notification title text. More than one font can be specified, separated by comma (,). If more than one font is specified, the first font with a given glyph is used to display that glyph on the screen. 
+  The fonts to draw the notification title text. The title is the first line of the notification, if there is more than one. More than one font can be specified, separated by comma (,). If more than one font is specified, the first font with a given glyph is used to display that glyph on the screen. 
 * **xnotify.body.font** 
 
-  The fonts to draw the notification body text. 
+  The fonts to draw the notification body text. The body text is any line after the first line. 
 * **xnotify.background** 
 
   The color of the notification background. 
@@ -110,16 +112,19 @@ The following environment variables affect the execution of **xnotify**
   The size of the image attached to the notification. 
 * **xnotify.leading** 
 
-  The space between the title text and the body text. 
+  The space between lines. 
 * **xnotify.padding** 
 
   The space around the content inside the notification popup window. 
 * **xnotify.shrink** 
 
-  If set to ****true**** , the image width will shrink to its content size. 
+  If set to ****true**** , the notification width will shrink to its content size. If set to ****false**** , notification width will be constant. 
 * **xnotify.alignment** 
 
   If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
+* **xnotify.wrap** 
+
+  If set to ****true**** , lines longer than the notification width will wrap rather than being truncated. That is the default. If set to ****false**** , lines will be truncated. 
 
 ## SIGNALS
 
