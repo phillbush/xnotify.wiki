@@ -7,9 +7,11 @@ This script writes into xnotify's pipe the artist, album and title of the song c
 # mpdnotify - popup notification of current playing song
 # this file is in public domain
 
+# Edit this variable to your Music directory
+musicpath="$HOME/Music"
+
 test -n "$XNOTIFY_FIFO" || { echo 'mpdnotify: $XNOTIFY_FIFO not set' >&2 && exit 1; }
-musicpath="$HOME/files/mus"
-coverfile="$(mktemp)"
+coverfile="$HOME/.cache/cover.png"
 trap 'rm -f $coverfile' EXIT
 while s=$(mpc current --wait -f 'TAG:mpd\t%artist%\t%album%\t[[%title%]|[%name%]|[%file%]]')
 do
