@@ -1,4 +1,4 @@
-This script writes into xnotify's pipe the artist, album and title of the song currently playing by `mpd(1)` and the path to its album art, if available.
+This script writes into xnotify's pipe the artist, album and title of the song currently playing by `mpd(1)` and the path to its album art, if available. (Ignore the notification warning that a screenshot is to be taken on the image below).
 
 ![DOOM playing!](https://user-images.githubusercontent.com/63266536/103185430-55755c80-48b4-11eb-83ee-123418453ffc.png)
 
