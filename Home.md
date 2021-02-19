@@ -31,7 +31,7 @@ The options are as follows:
   With this option, only one notification should exist at a time. So, when a new notification appears, the other ones are removed. 
 * **-s**  _seconds_ 
 
-  Specify the time, in seconds, for a notification to be displayed before it is removed from screen. Without this option, the default of 10 seconds is used. 
+  Specify the time, in seconds, for a notification to be displayed before it is removed from screen. Without this option, the default of 10 seconds is used. If this option is set to 0 (zero), the notification is displayed indefinitely until manually closed. 
 
 Each line read from stdin specify a notification and has the following format: 
 
@@ -124,7 +124,7 @@ The following environment variables affect the execution of **xnotify**
   If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
 * **xnotify.wrap** 
 
-  If set to ****true**** , lines longer than the notification width will wrap rather than being truncated. That is the default. If set to ****false**** , lines will be truncated. 
+  If set to ****true**** , lines longer than the notification width will wrap rather than being truncated. If set to ****false**** , lines will be truncated. 
 
 ## SIGNALS
 
