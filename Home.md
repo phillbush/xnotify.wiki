@@ -7,7 +7,7 @@ xnotify - popup a notification on the screen
 
 ## SYNOPSIS
 
-**xnotify** [**-o**] [**-G** _gravity_] [**-b** _button_] [**-g** _geometry_] [**-m** _monitor_] [**-s** _seconds_] 
+**xnotify** [**-ow**] [**-G** _gravity_] [**-b** _button_] [**-g** _geometry_] [**-h** _height_] [**-m** _monitor_] [**-s** _seconds_] 
 
 ## DESCRIPTION
 
@@ -23,6 +23,9 @@ The options are as follows:
 * **-g**  _geometry_ 
 
   Specifies the geometry in the form **[\<WIDTH>x\<HEIGHT>][{-+}\<XOFFSET>{-+}\<YOFFSET>].** Replace **\<WIDTH>** by the desired width, **\<HEIGHT>** by the desired minimum height, and so on. The height is the minimum height of a notification; a notification that contains a more than one line or an image can get bigger than this minimum height. A value of 0 sets a field to the default value. So, for example, **-g 0x80+0+0** set the minimum height to 80 pixels while maintaining other values to the default. **\<XOFFSET>** and **\<YOFFSET>** can be preceded by either a minus or a plus (meaning negative or positive values). Fields in square brackets are optional. So, for example, **-g 0x80** is the same as **-g 0x80+0+0** ; and **-g -10+10** is the same as **-g 0x0-10+10** . 
+* **-h**  _height_ 
+
+  Maximum height (in pixels) of a notification window. 
 * **-m**  _monitor_ 
 
   Makes xnotify be displayed on the specified monitor. Monitor numbers start from 0. Without this option, xnotify is displayed on the first monitor (that is, the monitor 0). 
@@ -32,6 +35,9 @@ The options are as follows:
 * **-s**  _seconds_ 
 
   Specify the time, in seconds, for a notification to be displayed before it is removed from screen. Without this option, the default of 10 seconds is used. If this option is set to 0 (zero), the notification is displayed indefinitely until manually closed. 
+* **-w** 
+
+  Let the window manager control notification windows. 
 
 Each line read from stdin specify a notification and has the following format: 
 
@@ -104,6 +110,9 @@ The following environment variables affect the execution of **xnotify**
 * **xnotify.borderWidth** 
 
   The size in pixels of the border around a notification. 
+* **xnotify.maxHeight** 
+
+  The maximum height of a notification window in pixels. 
 * **xnotify.gap** 
 
   The gap between notifications. 
@@ -182,11 +191,11 @@ $ printf 'IMG:/path/to/file.png\tThis is a notification\n' > $XNOTIFY_FIFO
 ```
 
 
-**xnotify** does not read notifications from dbus. For **xnotify** to read dbus notifications, its stdin must be fed with the output of _tiramisu_(1) parsed by _jq_(1). The following line makes _tiramisu_(1) send dbus notifications to **xnotify**. This line can be added to **~/.xinitrc** after the line calling **xnotify**. 
+**xnotify** does not read notifications from dbus. For **xnotify** to read dbus notifications, its stdin must be fed with the output of _tiramisu_(1). The following line makes _tiramisu_(1) send dbus notifications to **xnotify**. This line can be added to **~/.xinitrc** after the line calling **xnotify**. 
 
 
 ```
-tiramisu -j | jq --raw-output --unbuffered '.summary + "\t" + .body' > $XNOTIFY_FIFO &
+tiramisu -o "$(printf '#summary\t#body\n')" > $XNOTIFY_FIFO &
 ```
 
 
