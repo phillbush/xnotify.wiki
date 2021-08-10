@@ -67,6 +67,9 @@ The following names are currently accepted for the NAME:VALUE pairs:
 * **FG:** 
 
   Specify the color of the notification text (i.e., its foreground). 
+* **BAR:** 
+
+  Specify a percentage for a progress bar to be drawn below the text. 
 * **BRD:** 
 
   Specify the color of the notification border. 
@@ -131,6 +134,9 @@ The following environment variables affect the execution of **xnotify**
 * **xnotify.alignment** 
 
   If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the popup window, respectively. By default, notification text is aligned to the left of the notification popup window. 
+* **xnotify.alignTop** 
+
+  If set to ****true**** , The text will be vertically aligned to the top of the notification window. If set to ****false**** , text will be vertically centered. 
 * **xnotify.wrap** 
 
   If set to ****true**** , lines longer than the notification width will wrap rather than being truncated. If set to ****false**** , lines will be truncated. 
