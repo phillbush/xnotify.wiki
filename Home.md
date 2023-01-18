@@ -89,10 +89,10 @@ The following environment variables affect the execution of **xnotify**
 ## RESOURCES
 
 **xnotify** understands the following X resources. 
-* **xnotify.title.font** 
+* **xnotify.title.faceName** 
 
   The fonts to draw the notification title text. The title is the first line of the notification, if there is more than one. More than one font can be specified, separated by comma (,). If more than one font is specified, the first font with a given glyph is used to display that glyph on the screen. 
-* **xnotify.body.font** 
+* **xnotify.body.faceName** 
 
   The fonts to draw the notification body text. The body text is any line after the first line. 
 * **xnotify.background** 
@@ -144,15 +144,18 @@ The following environment variables affect the execution of **xnotify**
 ## SIGNALS
 
 **xnotify** respond to signals sent to it. 
-* **SIGUSR1** 
+* **SIGHUP** 
 
   Close all notifications. 
+* **SIGUSR1** 
+
+  Close the first notification. 
 * **SIGUSR2** 
 
-  Print the CMD of the first notification and then close all notifications. 
+  Print the CMD of the first notification and then close it. 
 * **SIGSTOP** 
 
-  Stop **xnotify**. When this signal is sent, all new notifications are accumuled until **xnotify** receive a **SIGCONT** signal. This signal is useful to be sent when a window is fullscreen, so xnotify will not annoy with notifications on top of the fullscreen window. A **SIGUSR1** signal must be sent before a **SIGSTOP** in order to close all notifications before stop. 
+  Stop **xnotify**. When this signal is sent, all new notifications are accumuled until **xnotify** receive a **SIGCONT** signal. This signal is useful to be sent when a window is fullscreen, so xnotify will not annoy with notifications on top of the fullscreen window. A **SIGHUP** signal must be sent before a **SIGSTOP** in order to close all notifications before stop. 
 * **SIGCONT** 
 
   Display all accumulated notifications and continue **xnotify** after being stop with **SIGSTOP**. 
